@@ -1,0 +1,107 @@
+.toast {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  min-width: 300px;
+  max-width: 400px;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  animation: slideIn 0.3s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.toast.visible {
+  opacity: 1;
+  animation: slideIn 0.3s ease-in-out forwards;
+}
+
+.toast.hidden {
+  opacity: 0;
+  animation: slideOut 0.3s ease-in-out forwards;
+  pointer-events: none;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(400px);
+    opacity: 0;
+  }
+}
+
+.icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.message {
+  flex: 1;
+  color: inherit;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease-in-out;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  opacity: 0.7;
+}
+
+.success {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.error {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+  border-left: 4px solid #ef4444;
+}
+
+.warning {
+  background-color: #fef3c7;
+  color: #78350f;
+  border-left: 4px solid #f59e0b;
+}
+
+.info {
+  background-color: #dbeafe;
+  color: #0c2340;
+  border-left: 4px solid #3b82f6;
+}
